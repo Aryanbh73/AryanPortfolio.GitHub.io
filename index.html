@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aryan Bhardwaj — Data Analyst Portfolio</title>
+  <meta name="description" content="Portfolio of Aryan Bhardwaj — Data Analyst skilled in Python, SQL, Excel, and Power BI. Explore my projects, skills, resume, and contact details." />
+  <meta name="theme-color" content="#4cc9f0" />
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #1e1e2f 0%, #2a2a4a 50%, #3a3a6a 100%);
+      --panel: #1a1a2a;
+      --muted: #b0b8c4;
+      --text: #f1f5f9;
+      --brand: #4cc9f0;
+      --brand-2: #f72585;
+      --accent: #90e0ef;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.8;
+      animation: gradientShift 15s ease infinite;
+      background-size: 200% 200%;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    a {
+      color: var(--brand);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: var(--accent);
+    }
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(26, 26, 42, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    nav ul {
+      display: flex;
+      gap: 1.2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      transition: transform 0.3s ease, background 0.3s ease;
+      font-weight: 500;
+    }
+    nav a:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    .hero {
+      padding: 120px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      margin: 0.5rem 0;
+      animation: fadeInUp 1s ease-out;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      font-size: 1.2rem;
+      animation: fadeInUp 1s ease-out 0.2s;
+      animation-fill-mode: backwards;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.8rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-weight: 500;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+      background: var(--brand);
+      transform: scale(1.1);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(76, 201, 240, 0.4);
+    }
+    section {
+      padding: 100px 5%;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      max-width: 1200px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeIn 1s ease-out forwards;
+      animation-delay: 0.3s;
+    }
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      animation: fadeIn 1s ease-out;
+    }
+    .card {
+      background: var(--panel);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .timeline {
+      position: relative;
+      margin-left: 2rem;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--brand);
+    }
+    .timeline-item {
+      padding-left: 3rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      animation: fadeInLeft 1s ease-out;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 18px;
+      height: 18px;
+      background: var(--brand-2);
+      border-radius: 50%;
+      border: 3px solid var(--panel);
+      transition: transform 0.3s ease;
+    }
+    .timeline-item:hover::before {
+      transform: scale(1.2);
+    }
+    .grid {
+      display: grid;
+      gap: 2rem;
+    }
+    .three {
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    }
+    .work-card {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--panel);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .work-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .work-card:hover img {
+      transform: scale(1.05);
+    }
+    .work-body {
+      padding: 2rem;
+    }
+    .icon {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem auto;
+      max-width: 1200px;
+      padding: 0 5%;
+    }
+    .stat-card {
+      background: var(--panel);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    .stat-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .stat-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      padding: 60px 5%;
+      color: var(--muted);
+      background: rgba(26, 26, 42, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      animation: fadeIn 1s ease-out;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <span><strong>Aryan Bhardwaj</strong></span>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#work">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certs">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Data Analyst | BI Developer | Python • SQL • Excel • Power BI • Tableau </h1>
+    <p>Welcome to my portfolio! I'm a dedicated data analyst passionate about transforming raw data into meaningful insights that drive business success. With expertise in Python, SQL, Excel, and Power BI, I specialize in creating impactful visualizations and actionable strategies to solve complex business challenges.</p>
+    <a class="btn" href="#work">Explore My Projects</a>
+    <a class="btn" href="#contact">Get in Touch</a>
+    <a class="btn" href="https://github.com/Aryanbh73" target="_blank">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/aryan-bhardwaj-data-analyst/" target="_blank">LinkedIn</a>
+  </section>
+
+  <section class="stat-grid">
+    <div class="stat-card">
+      <h3>Advanced Technical Skills</h3>
+      <p>Proficient in Python, SQL, Excel, Tableau and Power BI for robust data analysis and visualization.</p>
+    </div>
+    <div class="stat-card">
+      <h3>Proven Project Impact</h3>
+      <p>Delivered actionable insights through real-world projects, enhancing business outcomes.</p>
+    </div>
+    <div class="stat-card">
+      <h3>Collaborative Problem-Solver</h3>
+      <p>Experienced in cross-functional teams, aligning data strategies with business goals.</p>
+    </div>
+    <div class="stat-card">
+      <h3>Continuous Learner</h3>
+      <p>Certified in data science and analytics, staying ahead in industry trends.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p> I'm Aryan Bhardwaj, a driven Bachelor of Computer Applications (BCA) student with a deep passion for data analytics and problem-solving. My expertise lies in leveraging tools like Python, SQL, Excel, and Power BI to clean, analyze, and visualize complex datasets, uncovering insights that empower businesses to make informed decisions. I thrive on tackling real-world challenges, combining analytical precision with creative approaches to deliver measurable results. Whether it's optimizing workflows, identifying trends, or building intuitive dashboards, I'm committed to driving impact through data. Outside of analytics, I enjoy exploring new technologies, contributing to open-source projects, and staying updated with the latest advancements in data science.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Professional Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Data Management Analyst — Cannibals Media</h3>
+        <small>Aug 2024 – Oct 2024</small>
+        <ul>
+          <li>Conducted in-depth analytical research on over 15 digital marketing topics using Excel and SQL, providing actionable insights for campaign optimization.</li>
+          <li>Designed and implemented data validation checks, improving data accuracy by 20% and ensuring reliable reporting.</li>
+          <li>Collaborated with cross-functional teams to align data strategies with business objectives.</li>
+        </ul>
+      </div>
+    </div>
+    <a class="btn" href="https://drive.google.com/file/d/1U9hsHXgOxOV__xHFvXWTLKGBbv02QQIj/view?usp=drive_link" download>Download My Resume</a>
+  </section>
+
+  <section id="work">
+    <h2>My Projects</h2>
+    <div class="grid three">
+      <div class="work-card">
+        <img src="c:\Users\hp\OneDrive\Desktop\customer retention analysis\customer_retention_churn.PNG" alt="Customer Churn Dashboard">
+        <div class="work-body">
+          <h3>Customer Churn & Retention Analysis</h3>
+          <p> Developed an interactive Power BI dashboard to analyze customer churn patterns for a telecom company. Identified a 24.4% churn rate and pinpointed key reasons through segmentation analysis. Proposed data-driven strategies to reduce churn by 12%, including targeted retention campaigns and loyalty programs.</p>
+          <a class="btn" href="https://github.com/Aryanbh73/Customer-Retention-and-churn-analysis" target="_blank">View on GitHub</a>
+        </div>
+      </div>
+      <div class="work-card">
+        <img src="images/real estate.png" alt="Mumbai Real Estate Analysis">
+        <div class="work-body">
+          <h3>Mumbai Real Estate Market Analysis</h3>
+          <p> Built a comprehensive Power BI dashboard to analyze pricing trends and demand in Mumbai’s real estate market. Identified high-growth suburbs for investment by analyzing historical sales data and demographic trends. Provided actionable insights for investors, highlighting areas with 15% year-on-year price appreciation.</p>
+          <a class="btn" href="https://github.com/Aryanbh73/Mumbai_real_estate-project" target="_blank">View on GitHub</a>
+        </div>
+      </div>
+      <div class="work-card">
+        <img src="images/Report.PNG" alt="EIC Insurance Analysis">
+        <div class="work-body">
+          <h3>EIC Insurance Analysis</h3>
+          <p>Analyzed premium versus claims data from 2014 to 2019 using SQL and Python. Developed visualizations to highlight trends in underwriting performance, providing sustainability insights that informed strategic adjustments to pricing models and risk assessment processes.</p>
+          <a class="btn" href="https://github.com/Aryanbh73/EIC-Insurance-Analysis-Project" target="_blank">View on GitHub</a>
+        </div>
+      </div>
+      <div class="work-card">
+        <img src="images/CRM.png" alt="CRM SQL Project">
+        <div class="work-body">
+          <h3>Customer Relationship Management (CRM – SQL)</h3>
+          <p> Designed SQL-based workflows for customer tracking and segmentation to enhance targeted marketing efforts. Implemented queries to categorize customers based on behavior and purchase history, enabling personalized outreach strategies that improved retention rates.</p>
+          <a class="btn" href="https://github.com/Aryanbh73/Customer-Relationship-Management-CRM---SQL" target="_blank">View on GitHub</a>
+        </div>
+      </div>
+      <div class="work-card">
+        <img src="images/stock.png" alt="Stock Market Analysis">
+        <div class="work-body">
+          <h3>Stock Market Web Scraping & Data Analysis</h3>
+          <p> Automated web scraping of stock market data using Python libraries like BeautifulSoup and Scrapy. Analyzed daily stock performance to identify top gainers and losers, delivering daily insights for traders and investors.</p>
+          <a class="btn" href="https://github.com/Aryanbh73/Stock-Market-Web-Scraping-Data-Analysis" target="_blank">View on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="card">
+      <p><img class="icon" src="images/skills.png" alt="Skills icon"> My technical toolkit is built to tackle diverse data challenges. I specialize in data analysis, visualization, and automation, with proficiency in a wide range of tools and programming languages. Below is a comprehensive list of my skills, honed through hands-on projects and professional experience.</p>
+      <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+        <li>Python (Pandas, NumPy, Matplotlib, Seaborn)</li>
+        <li>SQL (MySQL, PostgreSQL)</li>
+        <li>Microsoft Excel</li>
+        <li>Google Sheets</li>
+        <li>Power BI </li>
+        <li>Tableau </li>
+        <li>JavaScript </li>
+        <li>HTML & CSS</li>
+        <li>React.js </li>
+        <li>C++</li>
+        <li>Git & GitHub</li>
+        <li>Statistics</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="card">
+      <h3>Bachelor of Computer Applications — Meerut Institute of Technology</h3>
+      <small>Expected Aug 2026</small>
+      <p><img class="icon" src="images/education.png" alt="Education icon"> Pursuing a BCA with a focus on data science and software development. My coursework includes Data Structures, Database Management Systems, Machine Learning Fundamentals, Web Development, and Software Engineering. I’ve maintained a strong academic record while actively participating in hackathons and data analytics competitions to apply my learning in practical settings.</p>
+    </div>
+  </section>
+
+  <section id="certs">
+  <h2>Certifications</h2>
+  <div class="grid three">
+    
+    <div class="card">
+      <h3>British Airways — Data Science Job Simulation</h3>
+      <small>06/2025</small>
+      <a href="images/british.png" target="_blank">
+        <img src="images/british.png" alt="British Airways Certificate" 
+             style="width:100%; border-radius:8px; margin-top:1rem;" loading="lazy">
+      </a>
+      <p>Completed a comprehensive job simulation involving predictive modeling, customer segmentation, and data visualization. Applied Python and SQL to analyze flight data and deliver actionable insights for operational efficiency.</p>
+    </div>
+
+    <div class="card">
+      <h3>Deloitte Australia — Data Analytics Job Simulation</h3>
+      <small>06/2025</small>
+      <a href="images/deloitte.png" target="_blank">
+        <img src="images/deloitte.png" alt="Deloitte Certificate" 
+             style="width:100%; border-radius:8px; margin-top:1rem;" loading="lazy">
+      </a>
+      <p>Developed advanced dashboards using Power BI and performed data cleansing and analysis. Delivered recommendations for optimizing business processes, simulating real-world consulting scenarios.</p>
+    </div>
+
+    <div class="card">
+      <h3>Alex Freberg — Data Analytics Bootcamp</h3>
+      <small>07/2025</small>
+      <a href="images/Data Analytics Bootcamp Certification of Completion.png" target="_blank">
+        <img src="images/Data Analytics Bootcamp Certification of Completion.png" alt="Alex Freberg Bootcamp Certificate" 
+             style="width:100%; border-radius:8px; margin-top:1rem;" loading="lazy">
+      </a>
+      <p>Mastered end-to-end data analytics workflows, including advanced Excel techniques, SQL query optimization, and Power BI dashboard creation. Applied skills to real-world case studies for business intelligence.</p>
+    </div>
+
+  </div>
+</section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="card">
+      <p>I’m always excited to connect with like-minded professionals, potential collaborators, or anyone interested in discussing data analytics and technology. Feel free to reach out via email, LinkedIn, or GitHub for project inquiries, opportunities, or just to chat about data-driven solutions!</p>
+      <ul style="margin-top: 1rem;">
+        <li><img class="icon" src="images/gmail.png" alt="Email icon"> Email: <a href="mailto:aryan7744bh@gmail.com">aryan7744bh@gmail.com</a></li>
+        <li><img class="icon" src="images/linkedin.png" alt="LinkedIn icon"> LinkedIn: <a href="https://www.linkedin.com/in/aryan-bhardwaj-data-analyst/" target="_blank">linkedin.com/in/aryan-bhardwaj-data-analyst</a></li>
+        <li><img class="icon" src="images/github.png" alt="GitHub icon"> GitHub: <a href="https://github.com/Aryanbh73" target="_blank">github.com/Aryanbh73</a></li>
+        <li><img class="icon" src="images/location.png" alt="Location icon"> Location: Meerut, Uttar Pradesh, India</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="y"></span> Aryan Bhardwaj · Data Analyst Portfolio</p>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
